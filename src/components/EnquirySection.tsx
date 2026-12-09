@@ -3,6 +3,7 @@ import { Send, CheckCircle2 } from 'lucide-react';
 import { SERVICES, STUDIO_INFO } from '../data/tailoringData';
 import { EnquiryRecord } from '../types';
 import { submitServerEnquiry } from '../services/apiSync';
+import { Reveal } from './Reveal';
 
 interface EnquirySectionProps {
   initialService?: string;
@@ -20,7 +21,6 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ initialService }
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  // Pre-select the service when a visitor clicks "Enquire" on a service card
   useEffect(() => {
     if (initialService) setService(initialService);
   }, [initialService]);
@@ -38,7 +38,6 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ initialService }
       createdAt: new Date().toISOString(),
     };
 
-    // Keep a local copy and sync to the server so it shows in the admin panel
     try {
       const existing: EnquiryRecord[] = JSON.parse(localStorage.getItem('spg_enquiries') || '[]');
       existing.unshift(record);
@@ -61,107 +60,111 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({ initialService }
   };
 
   return (
-    <section id="enquiry" className="py-16 md:py-24 bg-[#FFF6F8]">
+    <section id="enquiry" className="py-16 md:py-24 page-pattern-soft">
       <div className="max-w-2xl mx-auto px-5">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl sm:text-4xl text-[#1F1720]">Send an enquiry</h2>
-          <p className="mt-3 text-[#5E4F5A]">
-            Tell us what you'd like made. We'll reply on WhatsApp or by phone with the price and timeline.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl text-[#1F1720]">Send an enquiry</h2>
+            <p className="mt-3 text-[#5E4F5A]">
+              Tell us what you&apos;d like made. We&apos;ll reply on WhatsApp or by phone with the price and timeline.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="bg-white rounded-3xl border border-[#F1E2E7] p-6 sm:p-8 shadow-sm">
-          {submitted ? (
-            <div className="py-8 text-center">
-              <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
-              <h3 className="text-2xl text-[#1F1720]">Message sent to WhatsApp</h3>
-              <p className="mt-2 text-sm text-[#5E4F5A]">
-                Thank you, {name}. If WhatsApp didn't open, please try again.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-6 px-5 py-2.5 rounded-full border border-[#9B2C5A] text-[#9B2C5A] hover:bg-[#9B2C5A] hover:text-white text-sm font-medium transition-colors cursor-pointer"
-              >
-                Send another
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="f-name" className="block text-sm font-medium text-[#1F1720] mb-1.5">
-                    Name
-                  </label>
-                  <input
-                    id="f-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className={inputClass}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="f-phone" className="block text-sm font-medium text-[#1F1720] mb-1.5">
-                    Phone
-                  </label>
-                  <input
-                    id="f-phone"
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="07X XXX XXXX"
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="f-service" className="block text-sm font-medium text-[#1F1720] mb-1.5">
-                  What do you need?
-                </label>
-                <select
-                  id="f-service"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className={`${inputClass} cursor-pointer`}
+        <Reveal delay={0.1}>
+          <div className="bg-white rounded-3xl border border-[#F1E2E7] p-6 sm:p-8 shadow-sm">
+            {submitted ? (
+              <div className="py-8 text-center">
+                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
+                <h3 className="text-2xl text-[#1F1720]">Message sent to WhatsApp</h3>
+                <p className="mt-2 text-sm text-[#5E4F5A]">
+                  Thank you, {name}. If WhatsApp didn&apos;t open, please try again.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="mt-6 px-5 py-2.5 rounded-full border border-[#9B2C5A] text-[#9B2C5A] hover:bg-[#9B2C5A] hover:text-white text-sm font-medium transition-colors cursor-pointer"
                 >
-                  {SERVICES.map((s) => (
-                    <option key={s.id} value={s.title}>
-                      {s.title}
-                    </option>
-                  ))}
-                  <option value={OTHER}>{OTHER}</option>
-                </select>
+                  Send another
+                </button>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="f-name" className="block text-sm font-medium text-[#1F1720] mb-1.5">
+                      Name
+                    </label>
+                    <input
+                      id="f-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="f-phone" className="block text-sm font-medium text-[#1F1720] mb-1.5">
+                      Phone
+                    </label>
+                    <input
+                      id="f-phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="07X XXX XXXX"
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
 
-              <div>
-                <label htmlFor="f-message" className="block text-sm font-medium text-[#1F1720] mb-1.5">
-                  Details <span className="text-[#A8949F] font-normal">(optional)</span>
-                </label>
-                <textarea
-                  id="f-message"
-                  rows={3}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Design, sleeve style, date you need it by..."
-                  className={inputClass}
-                />
-              </div>
+                <div>
+                  <label htmlFor="f-service" className="block text-sm font-medium text-[#1F1720] mb-1.5">
+                    What do you need?
+                  </label>
+                  <select
+                    id="f-service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className={`${inputClass} cursor-pointer`}
+                  >
+                    {SERVICES.map((s) => (
+                      <option key={s.id} value={s.title}>
+                        {s.title}
+                      </option>
+                    ))}
+                    <option value={OTHER}>{OTHER}</option>
+                  </select>
+                </div>
 
-              <button
-                type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white font-medium transition-colors cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                Send via WhatsApp
-              </button>
-            </form>
-          )}
-        </div>
+                <div>
+                  <label htmlFor="f-message" className="block text-sm font-medium text-[#1F1720] mb-1.5">
+                    Details <span className="text-[#A8949F] font-normal">(optional)</span>
+                  </label>
+                  <textarea
+                    id="f-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Design, sleeve style, date you need it by..."
+                    className={inputClass}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white font-medium transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  Send via WhatsApp
+                </button>
+              </form>
+            )}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
