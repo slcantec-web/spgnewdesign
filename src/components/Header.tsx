@@ -9,29 +9,45 @@ const links = [
   { href: '#enquiry', label: 'Contact' },
 ];
 
+function smoothScrollTo(href: string) {
+  if (href === '#top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const id = href.replace('#', '');
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 export const Header: React.FC = () => (
-  <header className="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-[#F1E2E7] supports-[backdrop-filter]:bg-white/80">
-    <div className="max-w-6xl mx-auto px-5 h-full flex items-center justify-between gap-4">
+  <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#F1E2E7]">
+    <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
       <a
         href="#top"
-        className="flex items-center gap-2.5 min-w-0 group"
+        className="flex items-center gap-2.5 min-w-0"
         onClick={(e) => {
           e.preventDefault();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          smoothScrollTo('#top');
         }}
       >
-        <span className="w-9 h-9 rounded-full bg-[#9B2C5A] text-white flex items-center justify-center shrink-0 shadow-sm shadow-[#9B2C5A]/30 group-hover:scale-105 transition-transform">
+        <span className="w-9 h-9 rounded-full bg-[#9B2C5A] text-white flex items-center justify-center shrink-0">
           <Scissors className="w-4 h-4" />
         </span>
         <span className="font-serif text-xl text-[#1F1720] truncate">S.P. Garment</span>
       </a>
 
-      <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5E4F5A]">
+      <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#5E4F5A]">
         {links.map((l) => (
           <a
             key={l.href}
             href={l.href}
-            className="relative hover:text-[#9B2C5A] transition-colors after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-[#9B2C5A] after:transition-all hover:after:w-full"
+            className="hover:text-[#9B2C5A] transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollTo(l.href);
+            }}
           >
             {l.label}
           </a>
@@ -42,11 +58,10 @@ export const Header: React.FC = () => (
         href={`https://wa.me/${STUDIO_INFO.whatsappRaw}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white text-sm font-medium transition-colors shrink-0 shadow-sm shadow-[#9B2C5A]/25"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white text-sm font-medium transition-colors shrink-0"
       >
         <MessageCircle className="w-4 h-4" />
-        <span className="hidden sm:inline">WhatsApp</span>
-        <span className="sm:hidden">Chat</span>
+        <span>WhatsApp</span>
       </a>
     </div>
   </header>

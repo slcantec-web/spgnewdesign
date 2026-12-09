@@ -80,7 +80,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1720] page-enter">
+    <div className="min-h-screen bg-white text-[#1F1720]">
       <Header />
       <main>
         <Hero />

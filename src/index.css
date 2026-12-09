@@ -5,12 +5,7 @@
     --font-serif: 'DM Serif Display', Georgia, serif;
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'DM Mono', ui-monospace, monospace;
-    --header-h: 64px;
-    --color-brand: #9b2c5a;
-    --color-ink: #1f1720;
-    --color-muted: #5e4f5a;
-    --color-soft: #fff6f8;
-    --color-line: #f1e2e7;
+    --header-h: 4rem;
   }
 
   html {
@@ -18,29 +13,21 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 12px);
-    overflow-x: clip;
+    scroll-padding-top: calc(var(--header-h) + 0.75rem);
+    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 
   body {
     font-family: var(--font-sans);
-    color: var(--color-ink);
+    color: #1f1720;
     background-color: #ffffff;
-    overflow-x: clip;
+    overflow-x: hidden;
     min-width: 320px;
   }
 
@@ -56,15 +43,8 @@
     font-family: var(--font-mono);
   }
 
-  /* Smoother focus for keyboard users */
-  :focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 3px;
-  }
-
-  /* Anchor targets sit cleanly under sticky header */
   section[id] {
-    scroll-margin-top: calc(var(--header-h) + 12px);
+    scroll-margin-top: calc(var(--header-h) + 0.75rem);
   }
 }
 
@@ -74,20 +54,4 @@
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-/* Subtle page-level fade-in after init */
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.page-enter {
-  animation: page-enter 0.45s ease-out both;
 }
