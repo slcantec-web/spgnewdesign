@@ -6,6 +6,11 @@
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'DM Mono', ui-monospace, monospace;
     --header-h: 4rem;
+    --brand: #9b2c5a;
+    --ink: #1f1720;
+    --muted: #5e4f5a;
+    --soft: #fff6f8;
+    --line: #f1e2e7;
   }
 
   html {
@@ -25,7 +30,7 @@
 
   body {
     font-family: var(--font-sans);
-    color: #1f1720;
+    color: var(--ink);
     background-color: #ffffff;
     overflow-x: hidden;
     min-width: 320px;
@@ -48,10 +53,43 @@
   }
 }
 
+/* Soft brand pattern (dots + faint diagonal weave) across the page */
+.page-pattern {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(155, 44, 90, 0.07) 1px, transparent 0),
+    linear-gradient(135deg, rgba(155, 44, 90, 0.03) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(155, 44, 90, 0.03) 25%, transparent 25%);
+  background-size:
+    18px 18px,
+    48px 48px,
+    48px 48px;
+  background-position:
+    0 0,
+    0 0,
+    24px 24px;
+}
+
+.page-pattern-soft {
+  background-color: #fff6f8;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(155, 44, 90, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
 /* Used by the admin panel's horizontal tab/filter rows */
 .scrollbar-none {
   scrollbar-width: none;
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Service / gallery card hover lift */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -12px rgba(155, 44, 90, 0.18);
 }
