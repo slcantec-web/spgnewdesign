@@ -60,7 +60,10 @@ export default function App() {
 
   const handleEnquire = (serviceName: string) => {
     setEnquiryService(serviceName);
-    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('enquiry');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   if (isInitializing) {
@@ -77,7 +80,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1720]">
+    <div className="min-h-screen bg-white text-[#1F1720] page-enter">
       <Header />
       <main>
         <Hero />
