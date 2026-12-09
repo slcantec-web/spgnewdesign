@@ -14,7 +14,6 @@ import { setStoredPasswordHash } from './utils/security';
 import { saveMultipleCustomImages } from './services/imageManager';
 import { syncFromServer } from './services/apiSync';
 
-// Caps how long we wait for a sync call before showing the site anyway.
 const SYNC_TIMEOUT_MS = 4000;
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
@@ -27,9 +26,6 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
 export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [enquiryService, setEnquiryService] = useState<string | undefined>(undefined);
-
-  // Hold the first paint until the cross-device sync finishes (or times out),
-  // so custom admin photos don't flash after the default ones.
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
@@ -60,15 +56,12 @@ export default function App() {
 
   const handleEnquire = (serviceName: string) => {
     setEnquiryService(serviceName);
-    const el = document.getElementById('enquiry');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen flex items-center justify-center bg-white page-pattern">
         <div className="flex flex-col items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-[#9B2C5A] text-white flex items-center justify-center animate-pulse">
             <Scissors className="w-5 h-5" />
@@ -80,7 +73,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1720]">
+    <div className="min-h-screen bg-white text-[#1F1720] page-pattern">
       <Header />
       <main>
         <Hero />
