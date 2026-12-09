@@ -3,6 +3,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { SERVICES } from '../data/tailoringData';
 import { useCustomImages } from '../services/imageManager';
 import { buildResponsiveImage } from '../utils/imageOptim';
+import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   onEnquire: (serviceName: string) => void;
@@ -12,57 +13,60 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onEnquire }) =
   const { getImage } = useCustomImages();
 
   return (
-    <section id="services" className="py-16 md:py-24 bg-white">
+    <section id="services" className="py-16 md:py-24 page-pattern">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="max-w-xl mb-10">
-          <h2 className="text-3xl sm:text-4xl text-[#1F1720]">What we make</h2>
-          <p className="mt-3 text-[#5E4F5A]">
-            Everything is cut and stitched to your own measurements.
-          </p>
-        </div>
+        <Reveal>
+          <div className="max-w-xl mb-10">
+            <h2 className="text-3xl sm:text-4xl text-[#1F1720]">What we make</h2>
+            <p className="mt-3 text-[#5E4F5A]">
+              Everything is cut and stitched to your own measurements.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((s) => {
+          {SERVICES.map((s, i) => {
             const img = buildResponsiveImage(
               getImage(s.id, s.image),
               [400, 600, 800],
               '(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw'
             );
             return (
-              <article
-                key={s.id}
-                className="rounded-3xl border border-[#F1E2E7] overflow-hidden bg-white flex flex-col"
-              >
-                <img
-                  src={img.src}
-                  srcSet={img.srcSet}
-                  sizes={img.sizes}
-                  width={640}
-                  height={400}
-                  alt={s.title}
-                  className="w-full aspect-[16/10] object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="text-xl text-[#1F1720]">{s.title}</h3>
-                  <p className="mt-2 text-sm text-[#5E4F5A] leading-relaxed flex-1">{s.shortDesc}</p>
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#7A4A5C]">
-                      <Clock className="w-3.5 h-3.5" />
-                      Ready in {s.leadTime}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onEnquire(s.title)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9B2C5A] hover:text-[#821F49] cursor-pointer"
-                    >
-                      Enquire
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+              <Reveal key={s.id} delay={Math.min(i * 0.07, 0.28)}>
+                <article className="card-lift rounded-3xl border border-[#F1E2E7] overflow-hidden bg-white flex flex-col h-full">
+                  <img
+                    src={img.src}
+                    srcSet={img.srcSet}
+                    sizes={img.sizes}
+                    width={640}
+                    height={400}
+                    alt={s.title}
+                    className="w-full aspect-[16/10] object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="p-5 flex flex-col flex-1">
+                    <h3 className="text-xl text-[#1F1720]">{s.title}</h3>
+                    <p className="mt-2 text-sm text-[#5E4F5A] leading-relaxed flex-1">
+                      {s.shortDesc}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-[#7A4A5C]">
+                        <Clock className="w-3.5 h-3.5" />
+                        Ready in {s.leadTime}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onEnquire(s.title)}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9B2C5A] hover:text-[#821F49] cursor-pointer"
+                      >
+                        Enquire
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

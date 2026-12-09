@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Phone, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { STUDIO_INFO } from '../data/tailoringData';
 import { useCustomImages } from '../services/imageManager';
 import { buildResponsiveImage } from '../utils/imageOptim';
@@ -10,19 +11,24 @@ export const Hero: React.FC = () => {
   const img = buildResponsiveImage(
     getImage(
       'hero_main',
-      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=1200&auto=format&fit=crop&q=80'
+      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=1400&auto=format&fit=crop&q=85'
     ),
-    [480, 768, 1000, 1200],
-    '(min-width: 1024px) 40vw, 92vw'
+    [480, 768, 1000, 1400],
+    '(min-width: 1024px) 48vw, 100vw'
   );
   const { isOpen } = getOpenStatus();
+  const reduce = useReducedMotion();
 
   return (
-    <section id="top" className="bg-[#FFF6F8]">
-      <div className="max-w-6xl mx-auto px-5 py-12 md:py-16 lg:py-20">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
-          {/* Text */}
-          <div className="order-2 md:order-1">
+    <section id="top" className="page-pattern-soft pt-16">
+      <div className="max-w-6xl mx-auto px-5 py-10 md:py-14 lg:py-16">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-14 items-center">
+          <motion.div
+            className="order-2 md:order-1"
+            initial={reduce ? false : { opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
             <span
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
                 isOpen
@@ -38,7 +44,7 @@ export const Hero: React.FC = () => {
               {isOpen ? 'Open now' : 'Currently closed'} · Horampalla, Minuwangoda
             </span>
 
-            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl leading-[1.1] text-[#1F1720]">
+            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] text-[#1F1720]">
               Ladies &amp; kids wear,{' '}
               <span className="text-[#9B2C5A]">made to fit you.</span>
             </h1>
@@ -52,7 +58,7 @@ export const Hero: React.FC = () => {
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <a
                 href="#enquiry"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white font-medium transition-colors shadow-md shadow-[#9B2C5A]/20"
               >
                 <span>Send an enquiry</span>
                 <ArrowRight className="w-4 h-4" />
@@ -70,25 +76,33 @@ export const Hero: React.FC = () => {
               <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#9B2C5A]" />
               <span>S.P Garment #28, Horampalla, Minuwangoda</span>
             </p>
-          </div>
+          </motion.div>
 
-          {/* Image — constrained so it stays aligned with text column */}
-          <div className="order-1 md:order-2 w-full">
-            <div className="relative w-full max-w-md mx-auto md:max-w-none">
+          <motion.div
+            className="order-1 md:order-2 w-full"
+            initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="relative w-full">
+              <div
+                aria-hidden
+                className="absolute -inset-2 sm:-inset-3 rounded-[2rem] bg-gradient-to-br from-[#F3D4DE]/80 to-transparent -z-10"
+              />
               <img
                 src={img.src}
                 srcSet={img.srcSet}
                 sizes={img.sizes}
-                width={960}
-                height={1200}
+                width={1120}
+                height={1400}
                 alt="S.P. Garment tailoring in Minuwangoda"
-                className="block w-full aspect-[4/5] object-cover rounded-[1.75rem] shadow-lg"
+                className="block w-full aspect-[4/5] sm:aspect-[3/4] md:aspect-[4/5] object-cover object-center rounded-[1.5rem] sm:rounded-[1.75rem] shadow-xl shadow-[#9B2C5A]/15"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
               />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
