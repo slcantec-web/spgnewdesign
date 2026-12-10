@@ -9,6 +9,8 @@ import { EnquirySection } from './components/EnquirySection';
 import { Footer } from './components/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { AdminModal } from './components/AdminModal';
+import { PageBackground } from './components/PageBackground';
+import { StitchDivider } from './components/StitchDivider';
 import { fetchRemoteCloudflareConfig, getCloudflareConfig } from './services/cloudflareService';
 import { setStoredPasswordHash } from './utils/security';
 import { saveMultipleCustomImages } from './services/imageManager';
@@ -73,13 +75,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1720] page-pattern">
+    // "isolate" keeps the fixed page background behind the content but above the white body
+    <div className="relative isolate min-h-screen text-[#1F1720]">
+      <PageBackground />
       <Header />
       <main>
         <Hero />
+        <StitchDivider />
         <ServicesSection onEnquire={handleEnquire} />
+        <StitchDivider />
         <GallerySection />
+        <StitchDivider />
         <VisitSection />
+        <StitchDivider />
         <EnquirySection initialService={enquiryService} />
       </main>
       <Footer onOpenAdmin={() => setAdminOpen(true)} />

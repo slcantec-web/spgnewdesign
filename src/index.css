@@ -53,9 +53,12 @@
   }
 }
 
-/* Soft brand pattern (dots + faint diagonal weave) across the page */
+/*
+  Section backgrounds are now transparent / translucent so the fixed
+  page-wide photo (PageBackground) shows through the whole page.
+*/
 .page-pattern {
-  background-color: #ffffff;
+  background-color: transparent;
   background-image:
     radial-gradient(circle at 1px 1px, rgba(155, 44, 90, 0.07) 1px, transparent 0),
     linear-gradient(135deg, rgba(155, 44, 90, 0.03) 25%, transparent 25%),
@@ -71,7 +74,7 @@
 }
 
 .page-pattern-soft {
-  background-color: #fff6f8;
+  background-color: rgba(255, 246, 248, 0.5);
   background-image:
     radial-gradient(circle at 1px 1px, rgba(155, 44, 90, 0.08) 1px, transparent 0);
   background-size: 18px 18px;
@@ -87,9 +90,38 @@
 
 /* Service / gallery card hover lift */
 .card-lift {
+  position: relative;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 .card-lift:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 40px -12px rgba(155, 44, 90, 0.18);
+}
+
+/* A stitched seam appears just inside the card edge on hover */
+.card-lift::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgba(155, 44, 90, 0.45);
+  border-radius: 1.1rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.card-lift:hover::after {
+  opacity: 1;
+}
+
+/* Every section heading gets a small stitched underline */
+section[id] h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  margin-top: 12px;
+  border-top: 2px dashed var(--brand);
+  opacity: 0.55;
+}
+.text-center > h2::after {
+  margin-inline: auto;
 }

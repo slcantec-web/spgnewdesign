@@ -9,29 +9,13 @@ import {
   type MotionValue,
 } from 'motion/react';
 import { STUDIO_INFO } from '../data/tailoringData';
-import { useCustomImages } from '../services/imageManager';
-import { buildResponsiveImage } from '../utils/imageOptim';
+import { ACTIVE_STITCH_DESIGN, CANVAS, getTiming } from '../data/stitchDesigns';
 import { getOpenStatus } from '../utils/openStatus';
 
-/* ------------------------------------------------------------------ */
-/* Stitch design (viewBox 0 0 600 300). `start` / `dur` are in seconds */
-/* ------------------------------------------------------------------ */
-const STITCH_PATHS = [
-  // main vine
-  { d: 'M 50 150 C 110 60, 190 60, 240 120 S 340 190, 400 120 S 500 60, 550 130', start: 0, dur: 2.0 },
-  // leaves
-  { d: 'M149 79 C 150 50, 175 38, 198 40 C 196 64, 176 80, 149 79 Z', start: 2.0, dur: 0.5 },
-  { d: 'M316 169 C 312 198, 336 212, 360 208 C 360 184, 342 170, 316 169 Z', start: 2.5, dur: 0.5 },
-  { d: 'M479 85 C 470 55, 446 42, 424 46 C 428 70, 448 86, 479 85 Z', start: 3.0, dur: 0.5 },
-  // little ring at the end of the vine
-  { d: 'M 538 130 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0', start: 3.5, dur: 0.4 },
-];
-
-const TOTAL = 3.9; // seconds of stitching
-const START = 0.3; // delay before stitching begins
-const NAME_DELAY = START + TOTAL + 0.1; // shop name appears
-const BG_DELAY = NAME_DELAY + 1.0; // background photo appears
-const CONTENT_DELAY = NAME_DELAY + 0.5; // text + buttons appear
+const DESIGN = ACTIVE_STITCH_DESIGN;
+const SEGMENTS = DESIGN.segments;
+const TOTAL = DESIGN.total;
+const { start: START, nameDelay: NAME_DELAY, contentDelay: CONTENT_DELAY } = getTiming(DESIGN);
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -49,7 +33,7 @@ const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, p, register 
   const reveal = useTransform(p, (v) => clamp01((v - start) / dur));
   return (
     <>
-      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={600} height={300}>
+      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={CANVAS.width} height={CANVAS.height}>
         <motion.path
           d={d}
           fill="none"
@@ -75,15 +59,6 @@ const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, p, register 
 };
 
 export const Hero: React.FC = () => {
-  const { getImage } = useCustomImages();
-  const img = buildResponsiveImage(
-    getImage(
-      'hero_main',
-      'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=1400&auto=format&fit=crop&q=85'
-    ),
-    [480, 768, 1000, 1400],
-    '100vw'
-  );
   const { isOpen } = getOpenStatus();
   const reduce = useReducedMotion();
 
@@ -95,14 +70,14 @@ export const Hero: React.FC = () => {
 
   useEffect(() => {
     const place = (v: number) => {
-      let idx = STITCH_PATHS.length - 1;
-      for (let i = 0; i < STITCH_PATHS.length; i++) {
-        if (v < STITCH_PATHS[i].start + STITCH_PATHS[i].dur) {
+      let idx = SEGMENTS.length - 1;
+      for (let i = 0; i < SEGMENTS.length; i++) {
+        if (v < SEGMENTS[i].start + SEGMENTS[i].dur) {
           idx = i;
           break;
         }
       }
-      const seg = STITCH_PATHS[idx];
+      const seg = SEGMENTS[idx];
       const el = pathEls.current[idx];
       if (!el || !needleRef.current) return;
       const t = clamp01((v - seg.start) / seg.dur);
@@ -138,26 +113,8 @@ export const Hero: React.FC = () => {
   const d = (s: number) => (reduce ? 0 : s);
 
   return (
-    <section id="top" className="relative overflow-hidden bg-white pt-16">
-      {/* Transparent background photo — fades in last */}
-      <motion.img
-        src={img.src}
-        srcSet={img.srcSet}
-        sizes={img.sizes}
-        alt=""
-        aria-hidden="true"
-        width={1120}
-        height={1400}
-        className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none select-none"
-        loading="eager"
-        decoding="async"
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 0.16 }}
-        transition={{ duration: 2.2, delay: d(BG_DELAY), ease: 'easeOut' }}
-      />
-      {/* Keeps text readable over the photo */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/20 to-white/85 pointer-events-none" />
-
+    // Transparent: the page-wide background photo (PageBackground) shows through
+    <section id="top" className="relative overflow-hidden pt-16">
       <div className="relative max-w-3xl mx-auto px-5 py-8 md:py-12 text-center">
         {/* ---------- Blank canvas + hand stitching ---------- */}
         <motion.div
@@ -171,14 +128,14 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <svg
-            viewBox="0 0 600 310"
+            viewBox={`0 0 ${CANVAS.width} ${CANVAS.height}`}
             className="w-full h-auto overflow-visible"
             role="img"
             aria-label="S.P. Garment — hand-stitched embroidery"
           >
-            {STITCH_PATHS.map((s, i) => (
+            {SEGMENTS.map((s, i) => (
               <StitchPath
-                key={i}
+                key={`${DESIGN.id}-${i}`}
                 id={`spg-stitch-mask-${i}`}
                 d={s.d}
                 start={s.start}
@@ -192,8 +149,8 @@ export const Hero: React.FC = () => {
 
             {/* Shop name — slowly appears after the stitching */}
             <motion.text
-              x={300}
-              y={262}
+              x={CANVAS.width / 2}
+              y={CANVAS.height - 38}
               textAnchor="middle"
               fill="#1F1720"
               style={{ fontFamily: 'var(--font-serif)', fontSize: 46 }}
@@ -204,8 +161,8 @@ export const Hero: React.FC = () => {
               S.P. Garment
             </motion.text>
             <motion.text
-              x={300}
-              y={290}
+              x={CANVAS.width / 2}
+              y={CANVAS.height - 12}
               textAnchor="middle"
               fill="#9B2C5A"
               style={{ fontFamily: 'var(--font-sans)', fontSize: 13, letterSpacing: '0.32em' }}
