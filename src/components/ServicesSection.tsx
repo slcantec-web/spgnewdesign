@@ -16,10 +16,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onEnquire }) =
     <section id="services" className="py-16 md:py-24 page-pattern">
       <div className="max-w-6xl mx-auto px-5">
         <Reveal>
-          <div className="max-w-xl mb-10">
-            <h2 className="text-3xl sm:text-4xl text-[#1F1720]">What we make</h2>
-            <p className="mt-3 text-[#5E4F5A]">
-              Backed by experience since 1998, everything is cut and stitched to your own measurements.
+          <div className="max-w-2xl mx-auto text-center mb-10">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-[#9B2C5A]">
+              Established 1998
+            </p>
+            <h2 className="text-3xl sm:text-4xl text-[#1F1720]">Over two decades of tailoring</h2>
+            <p className="mt-4 text-[#5E4F5A] leading-relaxed">
+              We have wide experience in every kind of occasion, from personal dresses and function
+              wear to dance outfits and school uniforms. Everything is cut and stitched to your own
+              measurements.
             </p>
           </div>
         </Reveal>

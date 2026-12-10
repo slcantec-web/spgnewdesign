@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Scissors } from 'lucide-react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { GallerySection } from './components/GallerySection';
 import { VisitSection } from './components/VisitSection';
@@ -82,8 +81,6 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <StitchDivider />
-        <AboutSection />
         <StitchDivider />
         <ServicesSection onEnquire={handleEnquire} />
         <StitchDivider />

@@ -3,7 +3,6 @@ import { Scissors, MessageCircle, Menu, X } from 'lucide-react';
 import { STUDIO_INFO } from '../data/tailoringData';
 
 const links = [
-  { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#visit', label: 'Visit' },
