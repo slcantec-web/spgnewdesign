@@ -17,7 +17,7 @@ import { StitchHand } from './StitchHand';
 const DESIGN = ACTIVE_STITCH_DESIGN;
 const SEGMENTS = DESIGN.segments;
 const TOTAL = DESIGN.total;
-const { start: START, nameDelay: NAME_DELAY, contentDelay: CONTENT_DELAY } = getTiming(DESIGN);
+const { start: START, nameDelay: NAME_DELAY } = getTiming(DESIGN);
 const MASK = CANVAS.fabricR + 20;
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -67,6 +67,11 @@ const HEADLINE = [
   { text: 'made to fit you.', className: 'text-[#9B2C5A]' },
 ];
 
+const LETTER_COUNT = HEADLINE.reduce((sum, part) => sum + part.text.replace(/ /g, '').length, 0);
+const LETTER_DURATION = 0.45;
+/** Spacing chosen so the last letter lands exactly when the stitching ends. */
+const LETTER_STEP = (TOTAL - LETTER_DURATION) / (LETTER_COUNT - 1);
+
 /** Headline whose letters slide in from the left, one after another. */
 const AnimatedHeadline: React.FC<{ delay: number; reduce: boolean }> = ({ delay, reduce }) => {
   let n = 0; // running letter index across both lines
@@ -87,7 +92,7 @@ const AnimatedHeadline: React.FC<{ delay: number; reduce: boolean }> = ({ delay,
                     className="inline-block"
                     initial={reduce ? false : { opacity: 0, x: -24 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.45, delay: delay + n++ * 0.04, ease: 'easeOut' }}
+                    transition={{ duration: LETTER_DURATION, delay: reduce ? 0 : delay + n++ * LETTER_STEP, ease: 'easeOut' }}
                   >
                     {letter}
                   </motion.span>
@@ -229,7 +234,7 @@ export const Hero: React.FC = () => {
           className="mt-3 sm:mt-5 lg:mt-0"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: d(CONTENT_DELAY), ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.8, delay: d(START), ease: [0.22, 1, 0.36, 1] }}
         >
           <span
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
@@ -240,7 +245,7 @@ export const Hero: React.FC = () => {
             {isOpen ? 'Open now' : 'Currently closed'} · Horampalla, Minuwangoda
           </span>
 
-          <AnimatedHeadline delay={d(CONTENT_DELAY + 0.2)} reduce={!!reduce} />
+          <AnimatedHeadline delay={d(START)} reduce={!!reduce} />
 
           <p className="mt-3 text-sm sm:text-lg text-[#5E4F5A] leading-relaxed max-w-lg mx-auto lg:mx-0">
             Saree blouses, dresses, skirts, trousers and kids&apos; outfits. Bring your fabric and any
