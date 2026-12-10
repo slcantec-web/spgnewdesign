@@ -14,7 +14,7 @@ export const GallerySection: React.FC = () => {
           <div className="max-w-xl mb-10">
             <h2 className="text-3xl sm:text-4xl text-[#1F1720]">Our work</h2>
             <p className="mt-3 text-[#5E4F5A]">
-              A few of the ladies and kids styles we&apos;ve tailored.
+              A few of the ladies and kids styles we&apos;ve tailored over more than two decades.
             </p>
           </div>
         </Reveal>

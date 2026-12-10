@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => (
         <div>
           <div className="font-serif text-2xl text-white">S.P. Garment</div>
           <p className="mt-2 text-sm text-[#B8A8B1] max-w-xs">
-            Ladies &amp; kids tailor shop in Horampalla, Minuwangoda.
+            Ladies &amp; kids tailor shop in Horampalla, Minuwangoda, since 1998.
           </p>
         </div>
 

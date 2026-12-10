@@ -19,7 +19,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onEnquire }) =
           <div className="max-w-xl mb-10">
             <h2 className="text-3xl sm:text-4xl text-[#1F1720]">What we make</h2>
             <p className="mt-3 text-[#5E4F5A]">
-              Everything is cut and stitched to your own measurements.
+              Backed by experience since 1998, everything is cut and stitched to your own measurements.
             </p>
           </div>
         </Reveal>

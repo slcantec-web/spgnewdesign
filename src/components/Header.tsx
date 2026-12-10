@@ -3,6 +3,7 @@ import { Scissors, MessageCircle, Menu, X } from 'lucide-react';
 import { STUDIO_INFO } from '../data/tailoringData';
 
 const links = [
+  { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#visit', label: 'Visit' },
@@ -58,7 +59,12 @@ export const Header: React.FC = () => {
           <span className="w-9 h-9 rounded-full bg-[#9B2C5A] text-white flex items-center justify-center shrink-0">
             <Scissors className="w-4 h-4" />
           </span>
-          <span className="font-serif text-xl text-[#1F1720] truncate">S.P. Garment</span>
+          <span className="flex flex-col min-w-0">
+            <span className="font-serif text-xl leading-tight text-[#1F1720] truncate">S.P. Garment</span>
+            <span className="text-[10px] leading-tight uppercase tracking-[0.18em] text-[#9B2C5A]">
+              Since 1998
+            </span>
+          </span>
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#5E4F5A]">
