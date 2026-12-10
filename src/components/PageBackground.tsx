@@ -13,12 +13,12 @@ const BG_OPACITY = 0.2;
 /**
  * Soft, transparent photo that stays fixed behind the whole page.
  * It uses the admin "hero_main" image (or an optional "page_bg" key) and
- * fades in right after the shop name appears in the hero.
+ * fades in while the hero stitching is running.
  */
 export const PageBackground: React.FC = () => {
   const { getImage } = useCustomImages();
   const reduce = useReducedMotion();
-  const { bgDelay } = getTiming(ACTIVE_STITCH_DESIGN);
+  const { start } = getTiming(ACTIVE_STITCH_DESIGN);
 
   const img = buildResponsiveImage(
     getImage('page_bg', getImage('hero_main', DEFAULT_BG)),
@@ -27,7 +27,12 @@ export const PageBackground: React.FC = () => {
   );
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    // Height is the "large" viewport (lvh), which does not change when the mobile
+    // address bar shows or hides, so the photo is not re-cropped while scrolling.
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 w-full h-screen supports-[height:100lvh]:h-lvh -z-10 pointer-events-none overflow-hidden"
+    >
       <motion.img
         src={img.src}
         srcSet={img.srcSet}
@@ -38,7 +43,7 @@ export const PageBackground: React.FC = () => {
         decoding="async"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: BG_OPACITY }}
-        transition={{ duration: 2.2, delay: reduce ? 0 : bgDelay, ease: 'easeOut' }}
+        transition={{ duration: 2.2, delay: reduce ? 0 : start, ease: 'easeOut' }}
       />
     </div>
   );

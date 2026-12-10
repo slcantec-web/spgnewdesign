@@ -24,7 +24,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onEnquire }) =
           </div>
         </Reveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex flex-wrap justify-center gap-6 [&>*]:w-full sm:[&>*]:w-[calc((100%-1.5rem)/2)] lg:[&>*]:w-[calc((100%-3rem)/3)]">
           {SERVICES.map((s, i) => {
             const img = buildResponsiveImage(
               getImage(s.id, s.image),

@@ -18,6 +18,7 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Only offset for the fixed header (no extra scroll-margin on sections) */
     scroll-padding-top: calc(var(--header-h) + 0.75rem);
     overflow-x: hidden;
   }
@@ -32,8 +33,12 @@
     font-family: var(--font-sans);
     color: var(--ink);
     background-color: #ffffff;
-    overflow-x: hidden;
     min-width: 320px;
+  }
+
+  /* Stops the left/right slide-in animations from widening the page on mobile */
+  main {
+    overflow-x: clip;
   }
 
   h1,
@@ -46,10 +51,6 @@
 
   .font-mono {
     font-family: var(--font-mono);
-  }
-
-  section[id] {
-    scroll-margin-top: calc(var(--header-h) + 0.75rem);
   }
 }
 

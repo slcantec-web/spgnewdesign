@@ -118,11 +118,11 @@ export const Hero: React.FC = () => {
 
   return (
     // Transparent: the page-wide background photo (PageBackground) shows through
-    <section id="top" className="relative overflow-hidden pt-16">
-      <div className="relative max-w-3xl mx-auto px-5 py-6 md:py-10 text-center">
-        {/* ---------- Embroidery hoop + hand stitching ---------- */}
+    <section id="top" className="relative overflow-hidden pt-16 lg:min-h-svh lg:flex lg:items-center">
+      <div className="relative w-full max-w-6xl mx-auto px-5 py-3 md:py-8 text-center lg:py-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:text-left">
+        {/* ---------- Embroidery hoop + hand stitching (size follows screen height) ---------- */}
         <motion.div
-          className="mx-auto max-w-[34rem] drop-shadow-[0_16px_22px_rgba(155,44,90,0.16)]"
+          className="mx-auto w-full max-w-[clamp(15rem,46svh,34rem)] lg:max-w-[min(34rem,calc((100svh_-_7rem)*1.46))] max-lg:[@media(max-height:600px)]:max-w-[12rem] drop-shadow-[0_16px_22px_rgba(155,44,90,0.16)]"
           initial={reduce ? false : { opacity: 0, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -185,9 +185,9 @@ export const Hero: React.FC = () => {
           </svg>
         </motion.div>
 
-        {/* ---------- Existing hero content ---------- */}
+        {/* ---------- Hero content ---------- */}
         <motion.div
-          className="mt-6"
+          className="mt-3 sm:mt-5 lg:mt-0"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: d(CONTENT_DELAY), ease: [0.22, 1, 0.36, 1] }}
@@ -201,34 +201,34 @@ export const Hero: React.FC = () => {
             {isOpen ? 'Open now' : 'Currently closed'} · Horampalla, Minuwangoda
           </span>
 
-          <h1 className="mt-4 text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] text-[#1F1720]">
+          <h1 className="mt-3 text-[1.75rem] sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.1] text-[#1F1720]">
             Ladies &amp; kids wear,{' '}
             <span className="text-[#9B2C5A]">made to fit you.</span>
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#5E4F5A] leading-relaxed max-w-lg mx-auto">
+          <p className="mt-3 text-sm sm:text-lg text-[#5E4F5A] leading-relaxed max-w-lg mx-auto lg:mx-0">
             Saree blouses, dresses, skirts, trousers and kids&apos; outfits. Bring your fabric and any
             photo you like, and we&apos;ll tailor it to your measurements.
           </p>
 
-          <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:gap-3 sm:justify-center lg:justify-start">
             <a
               href="#enquiry"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white font-medium transition-colors shadow-md shadow-[#9B2C5A]/20"
+              className="inline-flex items-center justify-center gap-2 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#9B2C5A] hover:bg-[#821F49] text-white text-sm sm:text-base font-medium whitespace-nowrap transition-colors shadow-md shadow-[#9B2C5A]/20"
             >
               <span>Send an enquiry</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="hidden sm:block w-4 h-4" />
             </a>
             <a
               href={`tel:${STUDIO_INFO.mobileClean}`}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-[#E8CFD7] hover:border-[#9B2C5A] text-[#1F1720] font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-3 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white border border-[#E8CFD7] hover:border-[#9B2C5A] text-[#1F1720] text-sm sm:text-base font-medium whitespace-nowrap transition-colors"
             >
               <Phone className="w-4 h-4 text-[#9B2C5A]" />
               <span>{STUDIO_INFO.mobile}</span>
             </a>
           </div>
 
-          <p className="mt-5 flex items-start justify-center gap-2 text-sm text-[#7A4A5C]">
+          <p className="mt-3 sm:mt-5 flex items-start justify-center lg:justify-start gap-2 text-sm text-[#7A4A5C]">
             <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#9B2C5A]" />
             <span>S.P Garment #28, Horampalla, Minuwangoda</span>
           </p>
