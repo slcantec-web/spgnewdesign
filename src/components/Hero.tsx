@@ -62,6 +62,45 @@ const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, width, p, re
   );
 };
 
+const HEADLINE = [
+  { text: 'Ladies & kids wear,', className: '' },
+  { text: 'made to fit you.', className: 'text-[#9B2C5A]' },
+];
+
+/** Headline whose letters slide in from the left, one after another. */
+const AnimatedHeadline: React.FC<{ delay: number; reduce: boolean }> = ({ delay, reduce }) => {
+  let n = 0; // running letter index across both lines
+  return (
+    <h1
+      aria-label={HEADLINE.map((part) => part.text).join(' ')}
+      className="mt-3 text-[1.75rem] sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.1] text-[#1F1720]"
+    >
+      {HEADLINE.map((part) => (
+        <span key={part.text} aria-hidden="true" className={part.className}>
+          {part.text.split(' ').map((word, w) => (
+            <React.Fragment key={w}>
+              {/* each word stays unbroken so lines only wrap between words */}
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(word).map((letter, i) => (
+                  <motion.span
+                    key={i}
+                    className="inline-block"
+                    initial={reduce ? false : { opacity: 0, x: -24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.45, delay: delay + n++ * 0.04, ease: 'easeOut' }}
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>{' '}
+            </React.Fragment>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+};
+
 export const Hero: React.FC = () => {
   const { isOpen } = getOpenStatus();
   const reduce = useReducedMotion();
@@ -201,10 +240,7 @@ export const Hero: React.FC = () => {
             {isOpen ? 'Open now' : 'Currently closed'} · Horampalla, Minuwangoda
           </span>
 
-          <h1 className="mt-3 text-[1.75rem] sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.1] text-[#1F1720]">
-            Ladies &amp; kids wear,{' '}
-            <span className="text-[#9B2C5A]">made to fit you.</span>
-          </h1>
+          <AnimatedHeadline delay={d(CONTENT_DELAY + 0.2)} reduce={!!reduce} />
 
           <p className="mt-3 text-sm sm:text-lg text-[#5E4F5A] leading-relaxed max-w-lg mx-auto lg:mx-0">
             Saree blouses, dresses, skirts, trousers and kids&apos; outfits. Bring your fabric and any
