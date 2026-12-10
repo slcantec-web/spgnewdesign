@@ -11,11 +11,14 @@ import {
 import { STUDIO_INFO } from '../data/tailoringData';
 import { ACTIVE_STITCH_DESIGN, CANVAS, getTiming } from '../data/stitchDesigns';
 import { getOpenStatus } from '../utils/openStatus';
+import { HoopFrame } from './HoopFrame';
+import { StitchHand } from './StitchHand';
 
 const DESIGN = ACTIVE_STITCH_DESIGN;
 const SEGMENTS = DESIGN.segments;
 const TOTAL = DESIGN.total;
 const { start: START, nameDelay: NAME_DELAY, contentDelay: CONTENT_DELAY } = getTiming(DESIGN);
+const MASK = CANVAS.fabricR + 20;
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -24,21 +27,22 @@ interface StitchPathProps {
   d: string;
   start: number;
   dur: number;
+  width: number;
   p: MotionValue<number>;
   register: (el: SVGPathElement | null) => void;
 }
 
 /** A dashed "stitch" line that is progressively revealed through a mask. */
-const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, p, register }) => {
+const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, width, p, register }) => {
   const reveal = useTransform(p, (v) => clamp01((v - start) / dur));
   return (
     <>
-      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={CANVAS.width} height={CANVAS.height}>
+      <mask id={id} maskUnits="userSpaceOnUse" x={-MASK} y={-MASK} width={MASK * 2} height={MASK * 2}>
         <motion.path
           d={d}
           fill="none"
           stroke="#fff"
-          strokeWidth={12}
+          strokeWidth={14}
           strokeLinecap="butt"
           style={{ pathLength: reveal }}
         />
@@ -48,10 +52,10 @@ const StitchPath: React.FC<StitchPathProps> = ({ id, d, start, dur, p, register 
         d={d}
         fill="none"
         stroke="#9B2C5A"
-        strokeWidth={2.6}
+        strokeWidth={width}
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeDasharray="8 6"
+        strokeDasharray="7 5"
         mask={`url(#${id})`}
       />
     </>
@@ -82,7 +86,7 @@ export const Hero: React.FC = () => {
       if (!el || !needleRef.current) return;
       const t = clamp01((v - seg.start) / seg.dur);
       const pt = el.getPointAtLength(el.getTotalLength() * t);
-      const bob = Math.sin(v * 26) * 3; // needle dips in and out of the fabric
+      const bob = Math.sin(v * 26) * 2.5; // needle dips in and out of the fabric
       needleRef.current.setAttribute(
         'transform',
         `translate(${pt.x.toFixed(1)} ${(pt.y + bob).toFixed(1)})`
@@ -115,17 +119,13 @@ export const Hero: React.FC = () => {
   return (
     // Transparent: the page-wide background photo (PageBackground) shows through
     <section id="top" className="relative overflow-hidden pt-16">
-      <div className="relative max-w-3xl mx-auto px-5 py-8 md:py-12 text-center">
-        {/* ---------- Blank canvas + hand stitching ---------- */}
+      <div className="relative max-w-3xl mx-auto px-5 py-6 md:py-10 text-center">
+        {/* ---------- Embroidery hoop + hand stitching ---------- */}
         <motion.div
-          className="mx-auto max-w-xl rounded-3xl border border-[#F1E2E7] bg-white shadow-xl shadow-[#9B2C5A]/10"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(0deg, rgba(155,44,90,0.035) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(155,44,90,0.035) 0 1px, transparent 1px 6px)',
-          }}
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-[34rem] drop-shadow-[0_16px_22px_rgba(155,44,90,0.16)]"
+          initial={reduce ? false : { opacity: 0, scale: 0.96, y: 10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <svg
             viewBox={`0 0 ${CANVAS.width} ${CANVAS.height}`}
@@ -133,24 +133,34 @@ export const Hero: React.FC = () => {
             role="img"
             aria-label="S.P. Garment — hand-stitched embroidery"
           >
-            {SEGMENTS.map((s, i) => (
-              <StitchPath
-                key={`${DESIGN.id}-${i}`}
-                id={`spg-stitch-mask-${i}`}
-                d={s.d}
-                start={s.start}
-                dur={s.dur}
-                p={p}
-                register={(el) => {
-                  pathEls.current[i] = el;
-                }}
-              />
-            ))}
+            <g transform={`translate(${CANVAS.cx} ${CANVAS.cy})`}>
+              <HoopFrame r={CANVAS.fabricR} />
+
+              {SEGMENTS.map((s, i) => (
+                <StitchPath
+                  key={`${DESIGN.id}-${i}`}
+                  id={`spg-stitch-mask-${i}`}
+                  d={s.d}
+                  start={s.start}
+                  dur={s.dur}
+                  width={s.width ?? 2.6}
+                  p={p}
+                  register={(el) => {
+                    pathEls.current[i] = el;
+                  }}
+                />
+              ))}
+
+              {/* Hand + needle (needle tip sits exactly on the stitch point) */}
+              <motion.g style={{ opacity: needleOpacity }} pointerEvents="none">
+                <StitchHand gRef={needleRef} />
+              </motion.g>
+            </g>
 
             {/* Shop name — slowly appears after the stitching */}
             <motion.text
               x={CANVAS.width / 2}
-              y={CANVAS.height - 38}
+              y={CANVAS.height - 48}
               textAnchor="middle"
               fill="#1F1720"
               style={{ fontFamily: 'var(--font-serif)', fontSize: 46 }}
@@ -162,7 +172,7 @@ export const Hero: React.FC = () => {
             </motion.text>
             <motion.text
               x={CANVAS.width / 2}
-              y={CANVAS.height - 12}
+              y={CANVAS.height - 20}
               textAnchor="middle"
               fill="#9B2C5A"
               style={{ fontFamily: 'var(--font-sans)', fontSize: 13, letterSpacing: '0.32em' }}
@@ -172,39 +182,12 @@ export const Hero: React.FC = () => {
             >
               LADIES &amp; KIDS TAILOR SHOP
             </motion.text>
-
-            {/* Hand + needle (tip of the needle is the origin) */}
-            <motion.g style={{ opacity: needleOpacity }} pointerEvents="none">
-              <g ref={needleRef}>
-                {/* thread */}
-                <path
-                  d="M 42 -42 C 62 -30, 74 -8, 104 -4"
-                  fill="none"
-                  stroke="#9B2C5A"
-                  strokeWidth={1.6}
-                  strokeLinecap="round"
-                />
-                {/* needle */}
-                <line x1={0} y1={0} x2={46} y2={-46} stroke="#8A8F98" strokeWidth={2.4} strokeLinecap="round" />
-                <circle cx={42} cy={-42} r={1.6} fill="#fff" />
-                {/* sleeve + arm */}
-                <line x1={150} y1={-70} x2={290} y2={-110} stroke="#F7E3E9" strokeWidth={30} strokeLinecap="round" />
-                <line x1={104} y1={-62} x2={170} y2={-82} stroke="#EFC7B2" strokeWidth={20} strokeLinecap="round" />
-                {/* palm */}
-                <ellipse cx={96} cy={-66} rx={32} ry={22} transform="rotate(-22 96 -66)" fill="#F1CDB8" />
-                {/* index finger + thumb pinching the needle */}
-                <line x1={36} y1={-40} x2={72} y2={-78} stroke="#F1CDB8" strokeWidth={12} strokeLinecap="round" />
-                <line x1={30} y1={-28} x2={70} y2={-44} stroke="#EBBFA8" strokeWidth={12} strokeLinecap="round" />
-                <circle cx={34} cy={-38} r={3.4} fill="#F6DCCB" />
-                <circle cx={28} cy={-27} r={3.2} fill="#F3D3BF" />
-              </g>
-            </motion.g>
           </svg>
         </motion.div>
 
         {/* ---------- Existing hero content ---------- */}
         <motion.div
-          className="mt-8"
+          className="mt-6"
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: d(CONTENT_DELAY), ease: [0.22, 1, 0.36, 1] }}
